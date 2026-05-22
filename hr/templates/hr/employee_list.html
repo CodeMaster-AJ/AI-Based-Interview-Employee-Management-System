@@ -1,0 +1,59 @@
+{% extends 'hr/base.html' %}
+{% block title %}Employees - AI HR Management{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-title">
+    <h4 class="mb-0"><i class="bi bi-people"></i> Employees</h4>
+    <a href="{% url 'employee_add' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Employee</a>
+</div>
+
+<div class="table-container">
+    <div class="d-flex justify-content-between mb-3">
+        <form method="get" class="d-flex search-bar">
+            <input type="text" name="q" class="form-control me-2" placeholder="Search by name, ID, department or skills..." value="{{ query }}">
+            <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+        </form>
+        <span class="text-muted">{{ employees.count }} employee(s)</span>
+    </div>
+
+    {% if employees %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Skills</th>
+                    <th>Salary</th>
+                    <th>Experience</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                <tr>
+                    <td><strong>{{ emp.employee_id }}</strong></td>
+                    <td>{{ emp.name }}</td>
+                    <td>{{ emp.department }}</td>
+                    <td>{{ emp.skills|truncatechars:40 }}</td>
+                    <td>${{ emp.salary }}</td>
+                    <td>{{ emp.experience }} yrs</td>
+                    <td>
+                        <a href="{% url 'employee_detail' emp.id %}" class="btn btn-sm btn-info btn-action"><i class="bi bi-eye"></i></a>
+                        <a href="{% url 'employee_edit' emp.id %}" class="btn btn-sm btn-warning btn-action"><i class="bi bi-pencil"></i></a>
+                        <a href="{% url 'employee_delete' emp.id %}" class="btn btn-sm btn-danger btn-action"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-people fs-1 text-muted"></i>
+        <p class="mt-2 text-muted">{% if query %}No employees found matching "{{ query }}"{% else %}No employees yet.{% endif %}</p>
+        <a href="{% url 'employee_add' %}" class="btn btn-primary">Add Employee</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

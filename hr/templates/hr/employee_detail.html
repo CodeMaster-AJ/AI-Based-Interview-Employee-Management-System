@@ -1,0 +1,58 @@
+{% extends 'hr/base.html' %}
+{% block title %}{{ employee.name }} - Employee Details{% endblock %}
+{% block content %}
+<div class="page-title">
+    <h4><i class="bi bi-people"></i> Employee Details</h4>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card dashboard-card">
+            <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">{{ employee.name }}</h5>
+                <span class="badge bg-light text-dark">{{ employee.employee_id }}</span>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <p class="mb-1 detail-label">Employee ID</p>
+                        <p class="detail-value">{{ employee.employee_id }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 detail-label">Full Name</p>
+                        <p class="detail-value">{{ employee.name }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 detail-label">Department</p>
+                        <p class="detail-value">{{ employee.department }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 detail-label">Salary</p>
+                        <p class="detail-value">${{ employee.salary }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 detail-label">Experience</p>
+                        <p class="detail-value">{{ employee.experience }} years</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 detail-label">Created At</p>
+                        <p class="detail-value">{{ employee.created_at|date:"M d, Y" }}</p>
+                    </div>
+                    <div class="col-12">
+                        <p class="mb-1 detail-label">Skills</p>
+                        <p class="detail-value">{{ employee.skills }}</p>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                    <a href="{% url 'employee_list' %}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Back to List</a>
+                    <div>
+                        <a href="{% url 'employee_edit' employee.id %}" class="btn btn-warning"><i class="bi bi-pencil"></i> Edit</a>
+                        <a href="{% url 'employee_delete' employee.id %}" class="btn btn-danger"><i class="bi bi-trash"></i> Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

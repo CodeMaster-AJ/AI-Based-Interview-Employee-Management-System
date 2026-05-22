@@ -1,0 +1,69 @@
+{% extends 'hr/base.html' %}
+{% block title %}Reports - AI HR Management{% endblock %}
+{% block content %}
+<div class="page-title">
+    <h4><i class="bi bi-file-earmark-bar-graph"></i> Reports</h4>
+    <p class="text-muted">Export data as CSV files</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card report-card text-center p-4">
+            <div class="card-body">
+                <div class="icon mb-3"><i class="bi bi-people"></i></div>
+                <h5>Employees</h5>
+                <p class="text-muted small">Export all employee records</p>
+                <a href="{% url 'export_employees_csv' %}" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-download"></i> Export CSV
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card report-card text-center p-4">
+            <div class="card-body">
+                <div class="icon mb-3"><i class="bi bi-person-badge"></i></div>
+                <h5>Candidates</h5>
+                <p class="text-muted small">Export all candidate records</p>
+                <a href="{% url 'export_candidates_csv' %}" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-download"></i> Export CSV
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card report-card text-center p-4">
+            <div class="card-body">
+                <div class="icon mb-3"><i class="bi bi-calendar-check"></i></div>
+                <h5>Attendance</h5>
+                <p class="text-muted small">Export all attendance records</p>
+                <a href="{% url 'export_attendance_csv' %}" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-download"></i> Export CSV
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card report-card text-center p-4">
+            <div class="card-body">
+                <div class="icon mb-3"><i class="bi bi-star"></i></div>
+                <h5>Shortlisted</h5>
+                <p class="text-muted small">Export shortlisted candidates</p>
+                <a href="{% url 'export_shortlisted_csv' %}" class="btn btn-outline-success w-100">
+                    <i class="bi bi-download"></i> Export CSV
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card dashboard-card mt-4">
+    <div class="card-body">
+        <h5><i class="bi bi-info-circle"></i> About Reports</h5>
+        <p class="text-muted mb-0">
+            CSV files can be opened in Microsoft Excel, Google Sheets, or any spreadsheet application.
+            Each export contains all relevant fields for the selected data type.
+        </p>
+    </div>
+</div>
+{% endblock %}
